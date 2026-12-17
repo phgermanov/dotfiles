@@ -93,8 +93,9 @@ in
         HostName = "pi.tail0e4878.ts.net";
         User = "phgermanov";
       };
+      # phgermanov.com resolves to Cloudflare, which doesn't pass SSH through.
       "phgermanov.com hetzner dokku" = {
-        HostName = "phgermanov.com";
+        HostName = "159.69.194.76";
       };
       "phgermanov.com-admin" = {
         HostName = "159.69.194.76";
