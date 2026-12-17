@@ -155,6 +155,35 @@ in
         ];
   };
 
+  # The same host names on every machine. This repo is public, so only public
+  # hosts are here. Server users and the -ts hosts on Tailscale go in
+  # ~/.ssh/config.local, which is read first, so its values win. Each machine
+  # has one key at the default path, so there are no IdentityFile lines.
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    includes = [ "~/.ssh/config.local" ];
+    settings = {
+      github = {
+        HostName = "github.com";
+        User = "git";
+      };
+      pi = {
+        HostName = "pi.local";
+        User = "phgermanov";
+      };
+      macbook = {
+        HostName = "macbook16.local";
+        User = "phgermanov";
+      };
+      # phgermanov.com resolves to Cloudflare, which doesn't pass SSH through,
+      # so git remotes like dokku@phgermanov.com go to the server IP.
+      "hetzner dokku phgermanov.com" = {
+        HostName = "159.69.194.76";
+      };
+    };
+  };
+
   # Only config.yml is managed. hosts.yml holds the login and stays writable by gh.
   programs.gh = {
     enable = true;

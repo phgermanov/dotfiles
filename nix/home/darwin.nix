@@ -58,37 +58,16 @@
     "zed/tasks.json".source = link ".config/zed/tasks.json";
   };
 
-  # Public hosts only. A Mac's keys, users and private hosts go in
-  # ~/.ssh/config.local, which is read first, so its values win. Keys never
-  # enter the Nix store.
+  # The shared hosts are in common.nix. The Macs add Colima's generated hosts
+  # and keep key passphrases in the Keychain.
   programs.ssh = {
-    enable = true;
-    enableDefaultConfig = false;
     includes = [
-      "~/.ssh/config.local"
       "~/.colima/ssh_config"
       "~/.config/colima/ssh_config"
     ];
-    settings = {
-      pi = {
-        HostName = "pi.local";
-        User = "phgermanov";
-      };
-      pi-ts = {
-        HostName = "pi.tail0e4878.ts.net";
-        User = "phgermanov";
-      };
-      # phgermanov.com resolves to Cloudflare, which doesn't pass SSH through.
-      "phgermanov.com hetzner dokku" = {
-        HostName = "159.69.194.76";
-      };
-      "phgermanov.com-admin" = {
-        HostName = "159.69.194.76";
-      };
-      "*" = {
-        AddKeysToAgent = "yes";
-        UseKeychain = "yes";
-      };
+    settings."*" = {
+      AddKeysToAgent = "yes";
+      UseKeychain = "yes";
     };
   };
 
