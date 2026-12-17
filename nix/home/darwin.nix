@@ -105,4 +105,12 @@ in
       };
     };
   };
+
+  # Each Mac has one SSH key at the default path, registered on GitHub as a
+  # signing key, so commits show as Verified.
+  programs.git.signing = {
+    format = "ssh";
+    key = "~/.ssh/id_ed25519.pub";
+    signByDefault = true;
+  };
 }
