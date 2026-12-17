@@ -99,4 +99,22 @@
     key = "~/.ssh/id_ed25519.pub";
     signByDefault = true;
   };
+
+  # Repos under github.com/phgermanov use the noreply address, which GitHub
+  # links to the account, so signed commits show as Verified. Other repos still
+  # set their own identity.
+  programs.git.includes =
+    map
+      (url: {
+        condition = "hasconfig:remote.*.url:${url}";
+        contents.user = {
+          name = "Philip Germanov";
+          email = "5709956+phgermanov@users.noreply.github.com";
+        };
+      })
+      [
+        "https://github.com/phgermanov/**"
+        "git@github.com:phgermanov/**"
+        "ssh://git@github.com/phgermanov/**"
+      ];
 }

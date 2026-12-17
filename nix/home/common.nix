@@ -133,7 +133,8 @@ in
     nix-direnv.enable = true;
   };
 
-  # No global user.name or user.email: every repo sets its own identity.
+  # No global user.name or user.email. On the Macs, darwin.nix gives repos under
+  # github.com/phgermanov the noreply address, and other repos set their own.
   programs.git = {
     enable = true;
     ignores = [ "**/.claude/settings.local.json" ];
