@@ -133,11 +133,26 @@ in
     nix-direnv.enable = true;
   };
 
-  # No global user.name or user.email. On the Macs, darwin.nix gives repos under
-  # github.com/phgermanov the noreply address, and other repos set their own.
+  # No global user.name or user.email. Repos under github.com/phgermanov get the
+  # noreply address, which GitHub links to the account, so signed commits show
+  # as Verified. Other repos set their own identity.
   programs.git = {
     enable = true;
     ignores = [ "**/.claude/settings.local.json" ];
+    includes =
+      map
+        (url: {
+          condition = "hasconfig:remote.*.url:${url}";
+          contents.user = {
+            name = "Philip Germanov";
+            email = "5709956+phgermanov@users.noreply.github.com";
+          };
+        })
+        [
+          "https://github.com/phgermanov/**"
+          "git@github.com:phgermanov/**"
+          "ssh://git@github.com/phgermanov/**"
+        ];
   };
 
   # Only config.yml is managed. hosts.yml holds the login and stays writable by gh.

@@ -21,6 +21,16 @@
   # git without Perl and Python (190 MB). It lacks send-email, svn and the man pages.
   programs.git.package = pkgs.gitMinimal;
 
+  # The Pi signs every commit with ~/.ssh/pi-signing, a key without a
+  # passphrase that GitHub has as a signing key only. The login key
+  # ~/.ssh/id_ed25519 has a passphrase and unlocks for an hour at a time, so it
+  # would stall agent commits.
+  programs.git.signing = {
+    format = "ssh";
+    key = "~/.ssh/pi-signing.pub";
+    signByDefault = true;
+  };
+
   # Reload user units with Debian's systemctl instead of a second systemd (73 MB).
   systemd.user.systemctlPath = "/usr/bin/systemctl";
 
