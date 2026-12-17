@@ -5,8 +5,7 @@
 # 'start-at-login' needs to be 'true' for 'after-login-command' to work
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
 after-login-command = [
-  'exec-and-forget open -a "Microsoft Teams"',
-  'exec-and-forget open -a "Zen Browser"',
+  'exec-and-forget open -a "Safari"',
   'exec-and-forget open -a "Ghostty"',
   'exec-and-forget open -a "Zed"',
 ]
@@ -249,7 +248,7 @@ if.app-id = 'com.microsoft.teams2'
 run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
-if.app-id = 'zen.browser'
+if.app-id = 'com.apple.Safari'
 run = 'move-node-to-workspace B'
 
 [[on-window-detected]]
