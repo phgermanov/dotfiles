@@ -6,20 +6,8 @@
   link,
   ...
 }:
-let
-  # tpm, the tmux plugin manager. It installs the other plugins from tmux.conf
-  # into ~/.tmux/plugins on the first prefix + I.
-  tpm = pkgs.fetchFromGitHub {
-    owner = "tmux-plugins";
-    repo = "tpm";
-    rev = "99469c4a9b1ccf77fade25842dc7bafbc8ce9946";
-    hash = "sha256-hW8mfwB8F9ZkTQ72WQp/1fy8KL1IIYMZBtZYIwZdMQc=";
-  };
-in
 {
   home.packages = with pkgs; [
-    tmux
-
     # Containers and Kubernetes. Colima is the only Docker runtime.
     colima
     docker-client
@@ -54,19 +42,16 @@ in
       work = "cd $HOME/Work";
     };
     initContent = ''
-      bindkey -s ^f "tmux-sessionizer\n"
       source <(kubectl completion zsh)
     '';
   };
 
   home.file.".local/scripts".source = link ".local/scripts";
-  home.file.".tmux/plugins/tpm".source = tpm;
 
   xdg.configFile = {
     "aerospace".source = link ".config/aerospace";
     "ghostty".source = link ".config/ghostty";
     "neovide".source = link ".config/neovide";
-    "tmux/tmux.conf".source = link ".config/tmux/tmux.conf";
     # Files, not the folder: Zed writes conversations/ and prompts/ next to them.
     "zed/settings.json".source = link ".config/zed/settings.json";
     "zed/keymap.json".source = link ".config/zed/keymap.json";

@@ -113,7 +113,6 @@ older than 7 days every week.
    ```sh
    sudo darwin-rebuild switch --flake ~/dotfiles
    ```
-6. In tmux, press prefix + I once. tpm then installs the plugins to `~/.tmux/plugins`.
 
 nix-darwin installs the Homebrew taps, formulae and casks listed in the config. It never removes
 ones that aren't listed (`homebrew.onActivation.cleanup = "none"`), so remove the old ones by hand.
@@ -123,7 +122,7 @@ ones that aren't listed (`homebrew.onActivation.cleanup = "none"`), so remove th
 Replaced by Nix:
 
 ```sh
-brew uninstall bat direnv eza fzf gh git git-delta go lazygit neovim node ripgrep starship tmux \
+brew uninstall bat direnv eza fzf gh git git-delta go lazygit neovim node ripgrep starship \
   zoxide zsh-autosuggestions nvm stow powerlevel10k colima qemu docker k9s kubernetes-cli \
   pnpm sops wget yq yt-dlp exiftool golang-migrate protobuf rust \
   python@3.9 python@3.10 python@3.11 python@3.13 gobject-introspection guile
@@ -134,7 +133,7 @@ Dropped:
 
 ```sh
 yabai --stop-service; skhd --stop-service
-brew uninstall yabai skhd minikube terraform nats nats-server atlas ipatool scrcpy zellij \
+brew uninstall tmux yabai skhd minikube terraform nats nats-server atlas ipatool scrcpy zellij \
   cmake putty unbound tabby encore mole
 brew uninstall --cask fig kitty wezterm alacritty karabiner-elements android-platform-tools \
   font-mononoki-nerd-font
